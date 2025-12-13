@@ -51,3 +51,15 @@ clean:
 	rm -rf kubsh-package
 
 .PHONY: all run deb check clean
+
+	//
+ll: build run
+
+build: kubsh.c
+        gcc kubsh.c -l readline -o kubsh && ./kubsh
+
+run: kubsh
+        sudo ./kubsh
+clean:
+        rm kubsh
+
