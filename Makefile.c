@@ -151,3 +151,29 @@ clean:
 install: deb
 	@echo "Установка kubsh..."
 	sudo dpkg -i kubsh_1.0_amd64.deb 2>/dev/null || true
+..........
+
+
+			build:
+	gcc kubsh.c vfs.c -lreadline -o kubsh
+
+run:
+	./kubsh
+
+deb:
+	mkdir -p kubsh-package/DEBIAN
+	mkdir -p kubsh-package/usr/local/bin
+	echo "Package: kubsh" > kubsh-package/DEBIAN/control
+	echo "Version: 1.0" >> kubsh-package/DEBIAN/control
+	echo "Section: utils" >> kubsh-package/DEBIAN/control
+	echo "Architecture: amd64" >> kubsh-package/DEBIAN/control
+	echo "Maintainer: Student" >> kubsh-package/DEBIAN/control
+	echo "Description: Custom shell" >> kubsh-package/DEBIAN/control
+	cp kubsh kubsh-package/usr/local/bin/
+	dpkg-deb --build kubsh-package
+	mv kubsh-package.deb kubsh.deb
+
+clean:
+	rm -f kubsh kubsh.deb
+	rm -rf kubsh-package
+EOF
