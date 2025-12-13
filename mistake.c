@@ -1,3 +1,28 @@
+user@user-VirtualBox:~/shell$ cat Makefile
+build:
+	gcc kubsh.c vfs.c -lreadline -lfuse3 -o kubsh
+
+run:
+	./kubsh
+
+deb:
+	mkdir -p kubsh-package/DEBIAN
+	mkdir -p kubsh-package/usr/local/bin
+	echo "Package: kubsh" > kubsh-package/DEBIAN/control
+	echo "Version: 1.0" >> kubsh-package/DEBIAN/control
+	echo "Section: utils" >> kubsh-package/DEBIAN/control
+	echo "Architecture: amd64" >> kubsh-package/DEBIAN/control
+	echo "Maintainer: Student" >> kubsh-package/DEBIAN/control
+	echo "Description: Custom shell" >> kubsh-package/DEBIAN/control
+	cp kubsh kubsh-package/usr/local/bin/
+	dpkg-deb --build kubsh-package
+	mv kubsh-package.deb kubsh.deb
+
+clean:
+	rm -f kubsh kubsh.deb
+	rm -rf kubsh-package
+
+
 user@user-VirtualBox:~/shell$ make build
 gcc kubsh.c vfs.c -lreadline -o kubsh
 vfs.c: In function ‘users_rmdir’:
