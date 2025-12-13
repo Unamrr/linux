@@ -114,4 +114,51 @@ user@user-VirtualBox:~/docker$ docker build -f Dockerfile.build -t kubsh_image .
  => exporting to image                                                                                                                                                                                                                   0.0s
  => => exporting layers                                                                                                                                                                                                                  0.0s
  => => writing image sha256:d8b02de37449f92e6b735b204ace6c1af1259aadb47c3f5f5a9865479b4e79ac                                                                                                                                             0.0s
- => => naming to docker.io/library/kubsh_image                                           
+ => => naming to docker.io/library/kubsh_image    
+
+ user@user-VirtualBox:~/shell$ ./tests/check.sh
+=== ПРОВЕРКА KUBSH (11 пунктов) ===
+
+Makefile:48: *** пропущен разделитель.  Останов.
+Makefile:48: *** пропущен разделитель.  Останов.
+1. Тест базового ввода-вывода...
+✓ PASS
+✗ FAIL
+2. Тест цикла и выхода по EOF...
+✓ PASS
+3. Тест команды выхода \q...
+Kubsh started. Type 'exit' or '\q' to quit.
+$ \q
+Exiting kubsh.
+✓ PASS
+4. Тест истории команд...
+✗ FAIL
+5. Тест команды echo...
+✓ PASS
+6. Тест проверки команд...
+Kubsh started. Type 'exit' or '\q' to quit.
+$ invalid_command
+invalid_command: command not found
+$ 
+✓ PASS
+7. Тест вывода переменных окружения...
+✗ FAIL
+8. Тест выполнения бинарника...
+✓ PASS
+9. Тест обработки SIGHUP...
+Kubsh started. Type 'exit' or '\q' to quit.
+$ 
+✓ PASS
+10. Тест информации о диске...
+✓ PASS
+11. Тест VFS пользователей...
+Kubsh started. Type 'exit' or '\q' to quit.
+$ \q
+Exiting kubsh.
+✗ FAIL
+
+=== ИТОГ ===
+Пройдено: 8/11
+Не пройдено: 4/11
+❌ ЕСТЬ ОШИБКИ
+
