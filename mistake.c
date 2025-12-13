@@ -1,5 +1,21 @@
 user@user-VirtualBox:~/shell$ make build
 gcc kubsh.c vfs.c -lreadline -o kubsh
+vfs.c: In function ‘users_rmdir’:
+vfs.c:138:61: warning: ‘%s’ directive output may be truncated writing up to 255 bytes into a region of size 240 [-Wformat-truncation=]
+  138 |         snprintf(command, sizeof(command), "sudo userdel -r %s", username);
+      |                                                             ^~   ~~~~~~~~
+vfs.c:138:9: note: ‘snprintf’ output between 17 and 272 bytes into a destination of size 256
+  138 |         snprintf(command, sizeof(command), "sudo userdel -r %s", username);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/bin/ld: /tmp/ccOMZJy0.o: в функции «start_users_vfs»:
+vfs.c:(.text+0x688): undefined reference to `fuse_main_real'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:2: build] Ошибка 1
+
+
+
+user@user-VirtualBox:~/shell$ make build
+gcc kubsh.c vfs.c -lreadline -o kubsh
 vfs.c: In function ‘start_users_vfs’:
 vfs.c:178:16: warning: too many arguments for format [-Wformat-extra-args]
   178 |         printf("VFS go in %d, montirovana v $s\n", pid, mount_point);
