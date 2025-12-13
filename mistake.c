@@ -1,3 +1,10 @@
+user@user-VirtualBox:~/shell$ make build
+Makefile:48: *** пропущен разделитель.  Останов.
+user@user-VirtualBox:~/shell$ make run
+Makefile:48: *** пропущен разделитель.  Останов.
+user@user-VirtualBox:~/shell$ 
+
+
 error: не удалось отправить некоторые ссылки в «https://github.com/Unamrr/linux.git»
 
 
