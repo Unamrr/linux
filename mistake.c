@@ -1,3 +1,7 @@
+error: не удалось отправить некоторые ссылки в «https://github.com/Unamrr/linux.git»
+
+
+
 docker build -f Dockerfile.build -t  kubsh_image .
 [+] Building 30.9s (2/2) FINISHED                                                                                                                                                                                              docker:default
  => [internal] load build definition from Dockerfile.build                                                                                                                                                                               0.0s
