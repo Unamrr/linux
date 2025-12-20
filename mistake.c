@@ -1,3 +1,26 @@
+ // Пункт 4: Работа с историей команд - ИСПРАВЛЕННАЯ ВЕРСИЯ
+    char history_path[1024];
+    char *home = getenv("HOME");
+    
+    if (home != NULL) {
+        // Создаем полный путь к файлу истории в домашней директории
+        snprintf(history_path, sizeof(history_path), "%s/.kubsh_history", home);
+    } else {
+        // Если HOME не установлен, используем текущую директорию
+        strcpy(history_path, ".kubsh_history");
+    }
+    
+    // Инициализация истории
+    using_history();
+    
+    // Загружаем историю из файла, если он существует
+    if (access(history_path, F_OK) == 0) {
+        read_history(history_path);
+    }
+    
+    // Ограничиваем размер истории (опционально)
+    stifle_history(1000);
+
 // Пункт 4: Работа с историей команд
     using_history();
     read_history(HISTORY_FILE);
