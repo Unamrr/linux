@@ -474,3 +474,13 @@ timeout: не удалось выполнить команду «./kubsh»: Не
 Не пройдено: 11/11
 ❌ ЕСТЬ ОШИБКИ
 
+// Пункт 7: Вывод переменной окружения
+        else if (strncmp(input, "\\e", 2) == 0) {
+            char *var_name = input + 2;
+            while (*var_name == ' ') var_name++;
+            print_env_var(var_name);
+        if (strlen(var_name) == 0) {
+        printf("Usage : \\e VARNAME or \\e $VARNAME \n");
+        } else {
+         print_env_var(var_name);
+        }
