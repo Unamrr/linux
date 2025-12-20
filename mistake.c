@@ -1,3 +1,20 @@
+// Пункт 4: Работа с историей команд
+    using_history();
+    read_history(HISTORY_FILE);
+
+    printf("Kubsh started. Type 'exit' or '\\q' to quit.\n");
+    
+    char *input;
+    while (true) {
+        input = readline("$ ");
+
+        if (signal_received) {
+            signal_received = 0;
+            // Продолжаем работу после SIGHUP
+        }
+
+
+
 user@user-VirtualBox:~/shell$ ./tests/check.sh
 === ПРОВЕРКА KUBSH (11 пунктов) ===
 
