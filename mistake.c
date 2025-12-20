@@ -1,4 +1,129 @@
- // Пункт 4: Работа с историей команд - ИСПРАВЛЕННАЯ ВЕРСИЯ
+// Пункт 4: Работа с историей команд - ИСПРАВЛЕННАЯ ВЕРСИЯ
+    char history_path[1024];
+    char *home = getenv("HOME");
+    
+    if (home != NULL) {
+        // Создаем полный путь к файлу истории в домашней директории
+        snprintf(history_path, sizeof(history_path), "%s/.kubsh_history", home);
+    } else {
+        // Если HOME не установлен, используем текущую директорию
+        strcpy(history_path, ".kubsh_history");
+    }
+    
+    // Инициализация истории
+    using_history();
+    
+    // Загружаем историю из файла, если он существует
+    if (access(history_path, F_OK) == 0) {
+        read_history(history_path);
+    }
+    
+    // Ограничиваем размер истории (опционально)
+    stifle_history(1000);
+
+
+    printf("Kubsh started. Type 'exit' or '\\q' to quit.\n");
+    
+    char *input;
+    while (true) {
+        input = readline("$ ");
+
+        if (signal_received) {
+            signal_received = 0;
+            // Продолжаем работу после SIGHUP
+        }
+
+        // Пункт 2: Выход по Ctrl+D
+        if (input == NULL) {
+            printf("\n");
+            break; // Ctrl+D
+        }
+
+        // Пропускаем пустые строки
+        if (strlen(input) == 0) {
+            free(input);
+            continue;
+        }
+        add_history(input);
+write_history(history(history_path));
+
+
+// Пункт 4: Сохранение истории при выходе
+    write_history(HISTORY_FILE);
+    return 0;
+
+
+ser@user-VirtualBox:~/shell$ ./tests/check.sh
+=== ПРОВЕРКА KUBSH (11 пунктов) ===
+
+rm -f kubsh kubsh.deb
+rm -rf kubsh-package
+gcc kubsh.c vfs.c -lreadline -lfuse3 -o kubsh
+kubsh.c: In function ‘main’:
+kubsh.c:191:5: error: expected expression before ‘/’ token
+  191 |     / Пункт 4: Работа с историей команд - ИСПРАВЛЕННАЯ ВЕРСИЯ
+      |     ^
+kubsh.c:197:18: error: ‘history_path’ undeclared (first use in this function); did you mean ‘history_base’?
+  197 |         snprintf(history_path, sizeof(history_path), "%s/.kubsh_history", home);
+      |                  ^~~~~~~~~~~~
+      |                  history_base
+kubsh.c:197:18: note: each undeclared identifier is reported only once for each function it appears in
+kubsh.c:238:23: warning: implicit declaration of function ‘history’; did you mean ‘history_get’? [-Wimplicit-function-declaration]
+  238 |         write_history(history(history_path);
+      |                       ^~~~~~~
+      |                       history_get
+kubsh.c:238:44: error: expected ‘)’ before ‘;’ token
+  238 |         write_history(history(history_path);
+      |                      ~                     ^
+      |                                            )
+kubsh.c:270:21: error: expected ‘;’ before ‘}’ token
+  270 |         free(input);
+      |                     ^
+      |                     ;
+  271 |     }
+      |     ~                
+make: *** [Makefile:2: build] Ошибка 1
+1. Тест базового ввода-вывода...
+timeout: не удалось выполнить команду «./kubsh»: Нет такого файла или каталога
+✗ FAIL
+2. Тест цикла и выхода по EOF...
+timeout: не удалось выполнить команду «./kubsh»: Нет такого файла или каталога
+✗ FAIL
+3. Тест команды выхода \q...
+timeout: не удалось выполнить команду «./kubsh»: Нет такого файла или каталога
+✗ FAIL
+4. Тест истории команд...
+./tests/check.sh: строка 30: ./kubsh: Нет такого файла или каталога
+✗ FAIL
+5. Тест команды echo...
+./tests/check.sh: строка 35: ./kubsh: Нет такого файла или каталога
+✗ FAIL
+6. Тест проверки команд...
+✗ FAIL
+7. Тест вывода переменных окружения...
+./tests/check.sh: строка 45: ./kubsh: Нет такого файла или каталога
+✗ FAIL
+8. Тест выполнения бинарника...
+./tests/check.sh: строка 50: ./kubsh: Нет такого файла или каталога
+✗ FAIL
+9. Тест обработки SIGHUP...
+./tests/check.sh: строка 55: ./kubsh: Нет такого файла или каталога
+✗ FAIL
+10. Тест информации о диске...
+./tests/check.sh: строка 64: ./kubsh: Нет такого файла или каталога
+✓ PASS
+✗ FAIL
+11. Тест VFS пользователей...
+✗ FAIL
+
+=== ИТОГ ===
+Пройдено: 1/11
+Не пройдено: 11/11
+❌ ЕСТЬ ОШИБКИ
+
+
+
+// Пункт 4: Работа с историей команд - ИСПРАВЛЕННАЯ ВЕРСИЯ
     char history_path[1024];
     char *home = getenv("HOME");
     
